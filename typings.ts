@@ -36,6 +36,13 @@ export type OnboardingDocumentsFilter = TPaginatedFilter<Schema, 'onboarding_doc
 export type OnboardingDocumentsSortClause = TSortClause<Schema, 'onboarding_documents'>;
 export type OnboardingDocumentsAggregation = TAggregation<Schema, 'onboarding_documents'>;
 
+export type OperatorsCustomizer = CollectionCustomizer<Schema, 'operators'>;
+export type OperatorsRecord = TPartialRow<Schema, 'operators'>;
+export type OperatorsConditionTree = TConditionTree<Schema, 'operators'>;
+export type OperatorsFilter = TPaginatedFilter<Schema, 'operators'>;
+export type OperatorsSortClause = TSortClause<Schema, 'operators'>;
+export type OperatorsAggregation = TAggregation<Schema, 'operators'>;
+
 export type PgStatStatementsCustomizer = CollectionCustomizer<Schema, 'pg_stat_statements'>;
 export type PgStatStatementsRecord = TPartialRow<Schema, 'pg_stat_statements'>;
 export type PgStatStatementsConditionTree = TConditionTree<Schema, 'pg_stat_statements'>;
@@ -102,9 +109,16 @@ export type Schema = {
       'updated_at': string | null;
     };
     nested: {
+      'assigned_operator': Schema['operators']['plain'] & Schema['operators']['nested'];
       'company': Schema['companies']['plain'] & Schema['companies']['nested'];
     };
     flat: {
+      'assigned_operator:created_at': string | null;
+      'assigned_operator:email': string | null;
+      'assigned_operator:id': number;
+      'assigned_operator:is_active': boolean | null;
+      'assigned_operator:name': string;
+      'assigned_operator:team': string | null;
       'company:country_code': string | null;
       'company:created_at': string | null;
       'company:id': string;
@@ -137,6 +151,12 @@ export type Schema = {
       'remediation:started_ops_by': string | null;
       'remediation:status': string | null;
       'remediation:updated_at': string | null;
+      'remediation:assigned_operator:created_at': string | null;
+      'remediation:assigned_operator:email': string | null;
+      'remediation:assigned_operator:id': number;
+      'remediation:assigned_operator:is_active': boolean | null;
+      'remediation:assigned_operator:name': string;
+      'remediation:assigned_operator:team': string | null;
       'remediation:company:country_code': string | null;
       'remediation:company:created_at': string | null;
       'remediation:company:id': string;
@@ -145,6 +165,18 @@ export type Schema = {
       'remediation:company:registration_number': string | null;
       'remediation:company:risk_level': string | null;
     };
+  };
+  'operators': {
+    plain: {
+      'created_at': string | null;
+      'email': string | null;
+      'id': number;
+      'is_active': boolean | null;
+      'name': string;
+      'team': string | null;
+    };
+    nested: {};
+    flat: {};
   };
   'pg_stat_statements': {
     plain: {
