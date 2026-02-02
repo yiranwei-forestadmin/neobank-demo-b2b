@@ -26,7 +26,8 @@ agent.addDataSource(
     uri: process.env.DATABASE_URI || process.env.DATABASE_URL,
     schema: process.env.DATABASE_SCHEMA,
     sslMode: process.env.DATABASE_SSL_MODE,
-  }),
+  },
+    { liveQueryConnections: 'neobankb2b' }),
 );
 
 // Add customizations here.
